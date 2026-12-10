@@ -18,11 +18,15 @@ Tu appuies sur une hotkey, tu parles, la transcription part en base. Le soir, un
 - `Ctrl+Shift+Space` → transcrit + colle (pas de DB)
 - `Ctrl+Shift+V` → transcrit + colle + sauve en DB
 
+### Utilisateur final (macOS)
+
+Télécharge `Brain Dump_x.y.z_universal.dmg` depuis [Releases](https://github.com/Matz-ai/brain-dump/releases) (Apple Silicon et Intel), puis suis [`INSTALL-MAC.md`](INSTALL-MAC.md) : premier lancement d'une app non signée par Apple, autorisations Micro et Accessibilité. Hotkeys : `Cmd` à la place de `Ctrl`.
+
 **Voyant flottant :** indicateur d'état click-through (Prêt / J'écoute / Transcription…). Géré depuis l'onglet Voyant.
 
 **Mise à jour :** automatique à partir de la v0.3.0. L'app vérifie GitHub au démarrage puis toutes les 6 h, télécharge la nouvelle version et l'installe dès que tu ne dictes pas (redémarrage en ~5 s). Ta config (`%APPDATA%\com.brain-dump.app\` : clé, vocabulaire, raccourcis, position du voyant) n'est jamais touchée. Depuis la v0.2.0 ou avant : installe une fois le nouveau `setup.exe` par-dessus, ensuite c'est automatique.
 
-**Publier une version (mainteneur) :** monte `version` dans `brain-dump/src-tauri/tauri.conf.json`, commit, puis `git tag vX.Y.Z && git push origin vX.Y.Z`. La CI construit l'installeur signé et publie la release. La clé de signature est dans `~/.tauri/brain-dump.key` (+ secret GitHub `TAURI_SIGNING_PRIVATE_KEY`) : sans elle, plus aucune mise à jour possible, garde-la en lieu sûr.
+**Publier une version (mainteneur) :** monte `version` dans `brain-dump/src-tauri/tauri.conf.json`, commit, puis `git tag vX.Y.Z && git push origin vX.Y.Z`. La CI construit l'installeur Windows et le `.dmg` Mac signés et publie la release. Pour un `.dmg` de test sans release : Actions > Release > Run workflow. La clé de signature est dans `~/.tauri/brain-dump.key` (+ secret GitHub `TAURI_SIGNING_PRIVATE_KEY`) : sans elle, plus aucune mise à jour possible, garde-la en lieu sûr.
 
 ### Build from source (dev)
 
