@@ -80,10 +80,17 @@ fn wait_for_modifiers_release(max: Duration) {
 fn send_copy() -> Result<(), String> {
     #[cfg(target_os = "macos")]
     {
-        std::process::Command::new("osascript")
+        let out = std::process::Command::new("osascript")
             .args(["-e", r#"tell application "System Events" to keystroke "c" using command down"#])
             .output()
             .map_err(|e| format!("Failed to simulate copy: {}", e))?;
+        // Without the Accessibility permission osascript fails: say so instead of doing nothing.
+        if !out.status.success() {
+            return Err(format!(
+                "Failed to simulate copy (Accessibilité autorisée ?) : {}",
+                String::from_utf8_lossy(&out.stderr).trim()
+            ));
+        }
     }
 
     #[cfg(target_os = "windows")]

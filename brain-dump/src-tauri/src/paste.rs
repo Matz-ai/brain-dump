@@ -10,10 +10,17 @@ pub fn paste_text(text: &str) -> Result<(), String> {
     // calls TSMGetInputSourceProperty requiring the main thread)
     #[cfg(target_os = "macos")]
     {
-        std::process::Command::new("osascript")
+        let out = std::process::Command::new("osascript")
             .args(["-e", r#"tell application "System Events" to keystroke "v" using command down"#])
             .output()
             .map_err(|e| format!("Failed to simulate paste: {}", e))?;
+        // Without the Accessibility permission osascript fails: say so instead of doing nothing.
+        if !out.status.success() {
+            return Err(format!(
+                "Failed to simulate paste (Accessibilité autorisée ?) : {}",
+                String::from_utf8_lossy(&out.stderr).trim()
+            ));
+        }
     }
 
     #[cfg(target_os = "windows")]
