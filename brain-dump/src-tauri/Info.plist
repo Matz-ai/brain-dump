@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Brain Dump écoute le micro pendant que tu dictes, pour transcrire ta voix.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Brain Dump simule Cmd+V et Cmd+C via System Events pour coller la dictée et lire la sélection.</string>
+</dict>
+</plist>

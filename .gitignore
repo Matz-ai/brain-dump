@@ -9,3 +9,6 @@ brain-dump/src-tauri/gen/
 
 # Claude Code session-local state
 .claude/settings.local.json
+
+# macOS build downloaded from CI
+dist-mac/
